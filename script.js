@@ -1,17 +1,18 @@
-﻿
-// ==============================
-// WEDDING COUNTDOWN
-// ==============================
 
-// Wedding date: 02 January 2027
-// Set to 11:00 AM Indian Standard Time.
+/* ==============================
+   WEDDING COUNTDOWN
+============================== */
 
-const weddingDate = new Date("2027-01-02T11:00:00+05:30").getTime();
+// Wedding date: Saturday, 02 January 2027
+// Time: 11:00 AM Indian Standard Time
+
+const weddingDate = new Date(
+    "2027-01-02T11:00:00+05:30"
+).getTime();
 
 function updateCountdown() {
 
     const now = new Date().getTime();
-
     const distance = weddingDate - now;
 
     const daysElement = document.getElementById("days");
@@ -20,19 +21,21 @@ function updateCountdown() {
     const secondsElement = document.getElementById("seconds");
 
     if (!daysElement || !hoursElement ||
-        !minutesElement || !secondsElement) return;
-
-    if (distance <= 0) {
-
-        daysElement.innerText = "00";
-        hoursElement.innerText = "00";
-        minutesElement.innerText = "00";
-        secondsElement.innerText = "00";
-
+        !minutesElement || !secondsElement) {
         return;
     }
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    if (distance <= 0) {
+        daysElement.textContent = "00";
+        hoursElement.textContent = "00";
+        minutesElement.textContent = "00";
+        secondsElement.textContent = "00";
+        return;
+    }
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
 
     const hours = Math.floor(
         (distance % (1000 * 60 * 60 * 24)) /
@@ -48,92 +51,53 @@ function updateCountdown() {
         (distance % (1000 * 60)) / 1000
     );
 
-    daysElement.innerText = String(days).padStart(2, "0");
-    hoursElement.innerText = String(hours).padStart(2, "0");
-    minutesElement.innerText = String(minutes).padStart(2, "0");
-    secondsElement.innerText = String(seconds).padStart(2, "0");
+    daysElement.textContent = days;
+    hoursElement.textContent = String(hours).padStart(2, "0");
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+    secondsElement.textContent = String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
 
 setInterval(updateCountdown, 1000);
 
-// ==============================
-// GOLDEN FALLING PETALS
-// ==============================
-
-const petalsContainer = document.getElementById("petals");
-
-if (petalsContainer) {
-
-    const petalSymbols = ["✦", "❋", "✧", "❀"];
-
-    function createPetal() {
-
-        const petal = document.createElement("span");
-
-        petal.className = "petal";
-
-        petal.innerHTML =
-            petalSymbols[
-                Math.floor(Math.random() * petalSymbols.length)
-            ];
-
-        petal.style.left = Math.random() * 100 + "%";
-
-        petal.style.fontSize =
-            (10 + Math.random() * 12) + "px";
-
-        petal.style.animationDuration =
-            (7 + Math.random() * 7) + "s";
-
-        petal.style.animationDelay = "0s";
-
-        petalsContainer.appendChild(petal);
-
-        setTimeout(() => {
-            petal.remove();
-        }, 15000);
-    }
-
-    setInterval(createPetal, 450);
-
-}
 
 /* ==============================
-   GOLDEN PETALS ON ALL PAGES
+   GOLD FALLING PETALS
 ============================== */
 
 const petalsContainer = document.getElementById("petals");
 
-if (petalsContainer) {
+const petalSymbols = ["✦", "✧", "❋", "❀"];
 
-    const symbols = ["✦", "❋", "✧", "❀"];
+function createPetal() {
 
-    function createPetal() {
+    if (!petalsContainer) return;
 
-        const petal = document.createElement("span");
+    const petal = document.createElement("span");
 
-        petal.className = "petal";
+    petal.classList.add("petal");
 
-        petal.textContent =
-            symbols[Math.floor(Math.random() * symbols.length)];
+    petal.textContent =
+        petalSymbols[
+            Math.floor(Math.random() * petalSymbols.length)
+        ];
 
-        petal.style.left = Math.random() * 100 + "vw";
+    petal.style.left = Math.random() * 100 + "vw";
 
-        const duration = 8 + Math.random() * 7;
+    petal.style.fontSize =
+        Math.random() * 12 + 12 + "px";
 
-        petal.style.animationDuration = duration + "s";
+    const duration = Math.random() * 5 + 6;
 
-        petal.style.fontSize =
-            (10 + Math.random() * 12) + "px";
+    petal.style.animationDuration = duration + "s";
 
-        petalsContainer.appendChild(petal);
+    petalsContainer.appendChild(petal);
 
-        setTimeout(() => {
-            petal.remove();
-        }, duration * 1000);
-    }
-
-    setInterval(createPetal, 450);
+    setTimeout(() => {
+        petal.remove();
+    }, duration * 1000);
 }
+
+// Create petals continuously across the whole website
+setInterval(createPetal, 350);
