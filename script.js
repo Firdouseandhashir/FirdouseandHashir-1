@@ -99,3 +99,41 @@ if (petalsContainer) {
     setInterval(createPetal, 450);
 
 }
+
+/* ==============================
+   GOLDEN PETALS ON ALL PAGES
+============================== */
+
+const petalsContainer = document.getElementById("petals");
+
+if (petalsContainer) {
+
+    const symbols = ["✦", "❋", "✧", "❀"];
+
+    function createPetal() {
+
+        const petal = document.createElement("span");
+
+        petal.className = "petal";
+
+        petal.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        petal.style.left = Math.random() * 100 + "vw";
+
+        const duration = 8 + Math.random() * 7;
+
+        petal.style.animationDuration = duration + "s";
+
+        petal.style.fontSize =
+            (10 + Math.random() * 12) + "px";
+
+        petalsContainer.appendChild(petal);
+
+        setTimeout(() => {
+            petal.remove();
+        }, duration * 1000);
+    }
+
+    setInterval(createPetal, 450);
+}
