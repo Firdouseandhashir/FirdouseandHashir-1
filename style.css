@@ -520,8 +520,11 @@ button:hover {
     overflow: hidden;
     box-shadow: 0 10px 25px rgba(7,21,46,0.12);
     transition: 0.4s;
-}
 
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
 .explore-card:hover {
     transform: translateY(-8px);
 }
@@ -544,7 +547,9 @@ button:hover {
 }
 
 .explore-card button {
+    margin-top: auto;
     margin-bottom: 25px;
+    align-self: center;
 }
 
 /* FOOTER */
@@ -739,19 +744,3 @@ button:hover {
     }
 }
 
-/* ALIGN EXPLORE SECTION BUTTONS */
-
-.explore-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.explore-card p {
-    flex-grow: 1;
-}
-
-.explore-card .view-location-btn {
-    margin-top: auto;
-    align-self: center;
-}
