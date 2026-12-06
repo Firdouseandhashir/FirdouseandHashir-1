@@ -716,3 +716,45 @@ background-repeat: no-repeat;
     }
 }
 
+/* GOLDEN PETALS THROUGHOUT THE WEBSITE */
+
+#petals {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+    color: #F0D99A;
+    font-size: 17px;
+    opacity: 0;
+    text-shadow: 0 0 8px rgba(240, 217, 154, 0.7);
+    animation: fallingPetal linear forwards;
+}
+
+@keyframes fallingPetal {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.85;
+    }
+
+    90% {
+        opacity: 0.75;
+    }
+
+    100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
