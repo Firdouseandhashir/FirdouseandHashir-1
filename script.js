@@ -57,3 +57,45 @@ function updateCountdown() {
 updateCountdown();
 
 setInterval(updateCountdown, 1000);
+
+// ==============================
+// GOLDEN FALLING PETALS
+// ==============================
+
+const petalsContainer = document.getElementById("petals");
+
+if (petalsContainer) {
+
+    const petalSymbols = ["✦", "❋", "✧", "❀"];
+
+    function createPetal() {
+
+        const petal = document.createElement("span");
+
+        petal.className = "petal";
+
+        petal.innerHTML =
+            petalSymbols[
+                Math.floor(Math.random() * petalSymbols.length)
+            ];
+
+        petal.style.left = Math.random() * 100 + "%";
+
+        petal.style.fontSize =
+            (10 + Math.random() * 12) + "px";
+
+        petal.style.animationDuration =
+            (7 + Math.random() * 7) + "s";
+
+        petal.style.animationDelay = "0s";
+
+        petalsContainer.appendChild(petal);
+
+        setTimeout(() => {
+            petal.remove();
+        }, 15000);
+    }
+
+    setInterval(createPetal, 450);
+
+}
