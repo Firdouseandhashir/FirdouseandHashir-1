@@ -738,3 +738,20 @@ button:hover {
         font-size: 43px;
     }
 }
+
+/* ALIGN EXPLORE SECTION BUTTONS */
+
+.explore-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.explore-card p {
+    flex-grow: 1;
+}
+
+.explore-card .view-location-btn {
+    margin-top: auto;
+    align-self: center;
+}
